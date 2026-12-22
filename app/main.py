@@ -5,6 +5,7 @@ from sqlalchemy import text
 
 from app.core.configuracoes import configuracoes
 from app.banco_dados.conexao import motor_banco
+from app.rotas.autenticacao import roteador as roteador_autenticacao
 
 
 @asynccontextmanager
@@ -21,6 +22,8 @@ aplicacao = FastAPI(
     version=configuracoes.versao,
     lifespan=ciclo_vida
 )
+
+aplicacao.include_router(roteador_autenticacao)
 
 
 @aplicacao.get("/health")
